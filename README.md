@@ -10,7 +10,7 @@ python -m http.server 8080 -d site       # http://localhost:8080/ で見る
 
 公開は `pwsh deploy.ps1`。初回だけ、先に `infra/` で `terraform apply` する（`subscription_id` を渡す）。
 
-- 回を足す: `episodes/N.md` を置く（`episodes/1.md` と同じ形）。`date` は公開日時、`recorded` は収録日。`guid` は省くとページのURLになる。公開したあとは変えない（変えると聴く人に二重に届く）
+- 回を足す: `episodes/N.md` を置く（`episodes/1.md` と同じ形）。`date` は公開日時、`recorded` は収録日。`badge` を書くとサイトの右上に札が付く（RSSには出ない）。`guid` は省くとページのURLになる。公開したあとは変えない（変えると聴く人に二重に届く）
 - 番組の説明と配信先: `show.json`。`url` のないサービスは「準備中」と出る
 - 見た目: `public/style.css`。配色と吹き出しはカバー画像に合わせている
 - 音声: `az storage blob upload --account-name aiyurumetalk --auth-mode key -c audio -n N.m4a -f <ファイル> --content-type audio/mp4`

@@ -68,9 +68,9 @@ export const recordedOn = ({ recorded }) => {
   return `${year}年${month}月${day}日収録`;
 };
 
-const heading = ({ number, title, date }) => {
+const heading = ({ number, title, date, badge }) => {
   const [year, month, day] = date.slice(0, 10).split('-').map(Number);
-  return `<time datetime="${date}">${month}/${day}<small>${year}</small></time>
+  return `<time datetime="${date}">${month}/${day}<small>${year}</small></time>${badge ? `<b class="badge">${esc(badge)}</b>` : ''}
   <h1><a href="/${number}/">${number}: ${esc(title)}</a></h1>`;
 };
 

@@ -9,7 +9,7 @@ h1, h2 { line-height: 1.35; font-weight: 900 }
 
 header, main, footer { padding-inline: max(20px, calc(50vw - 360px)) }
 header { padding-block: clamp(32px, 6vw, 64px) 0 }
-header p { margin: 20px 0 28px; color: var(--soft) }
+header p { margin: 20px 0 28px; color: var(--soft); word-break: auto-phrase; text-wrap: balance }
 .logo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .22em; color: var(--paper); font-size: clamp(44px, 9.6vw, 84px); font-weight: 900; line-height: 1.15; text-decoration: none }
 .logo:hover { color: var(--paper) }
 .logo b { color: var(--yellow) }
@@ -33,6 +33,7 @@ main { padding-block: 48px 72px }
 .episode time { position: absolute; top: 20px; left: -12px; width: 104px; padding: 8px 0; border-radius: 18px; background: var(--yellow); color: var(--ink); font-size: 22px; font-weight: 900; line-height: 1.2; text-align: center }
 .episode time::after { content: ""; position: absolute; top: calc(100% - 1px); left: 20px; width: 26px; height: 20px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 0 100%) }
 .episode time small { display: block; font-size: 13px; font-weight: 700 }
+.badge { position: absolute; top: -12px; right: -8px; padding: 4px 14px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 15px; transform: rotate(8deg) }
 audio { display: block; width: 100%; margin-top: 20px }
 .episode .info { margin: 10px 0 20px; color: var(--soft); font-size: 14px }
 .hosts { display: flex; flex-wrap: wrap; gap: 12px 32px }
