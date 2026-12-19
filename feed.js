@@ -7,7 +7,7 @@ export const feed = episodes => `<?xml version="1.0" encoding="UTF-8"?>
 <link>${show.url}/</link>
 <atom:link href="${show.url}/feed.xml" rel="self" type="application/rss+xml"/>
 <language>ja</language>
-<description>${esc(`${show.tagline}です。\n\n${show.about}\n\n※${show.disclaimer}`)}</description>
+<description>${esc(`${show.tagline}です。\n\n${show.hosts.map(host => `${host.name}（${host.role}）: ${host.catch}。${host.bio}`).join('\n')}\n\n${show.about}\n\n※${show.disclaimer}`)}</description>
 <itunes:author>${esc(show.author)}</itunes:author>
 <itunes:owner><itunes:name>${esc(show.author)}</itunes:name><itunes:email>${esc(show.email)}</itunes:email></itunes:owner>
 <itunes:image href="${show.url}/cover.png"/>

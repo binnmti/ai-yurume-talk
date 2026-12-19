@@ -81,7 +81,12 @@ export const homePage = episodes => layout({
   path: '/',
   title: show.title,
   description: show.tagline,
-  body: episodes.map(episode => `<article class="episode">
+  body: `<ul class="intro">${show.hosts.map(host => `<li>
+  <p><b>${esc(host.name)}</b>${esc(host.role)}</p>
+  <strong>${esc(host.catch)}</strong>
+  <p>${esc(host.bio)}</p>
+</li>`).join('')}</ul>
+` + episodes.map(episode => `<article class="episode">
   ${heading(episode)}
   ${episode.image ? `<a href="/${episode.number}/" tabindex="-1">${picture(episode)}</a>` : ''}
   <p>${esc(episode.summary)}</p>

@@ -22,7 +22,11 @@ nav a { padding: 8px 20px; border-radius: 12px 12px 0 0; background: var(--line)
 nav a[aria-current] { background: var(--yellow); color: var(--ink) }
 nav a:hover { background: var(--paper); color: var(--ink) }
 
-main { padding-block: 48px 72px }
+main { padding-block: 32px 72px }
+.intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 40px; margin-bottom: 52px; font-size: 14px; color: var(--soft) }
+.intro p { margin: 0; word-break: auto-phrase }
+.intro b { margin-right: .6em; color: var(--paper); font-size: 16px }
+.intro strong { display: block; color: var(--yellow); font-size: 24px; font-weight: 900; line-height: 1.5 }
 .episode { position: relative; padding: 24px 28px 28px 112px; border-radius: 20px; background: var(--panel) }
 .episode.plain { padding-left: 28px }
 .episode + .episode { margin-top: 36px }
