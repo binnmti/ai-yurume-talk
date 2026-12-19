@@ -24,6 +24,7 @@ const layout = ({ path, title, description, image, body }) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="google-site-verification" content="4NpiEjiVy8QRgNHIn29w25FgKxAbBXdvYP27JcfnCBs">
 <meta name="theme-color" content="#0c0d10">
 <link rel="canonical" href="${show.url}${path}">
 <meta property="og:url" content="${show.url}${path}">
