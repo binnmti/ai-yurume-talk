@@ -49,7 +49,7 @@ ${analytics}</head>
 ${body}
 </main>
 <footer>
-  <section><h2>${esc(show.title)}</h2><p>${esc(show.about)}</p><p>${esc(show.disclaimer)}</p><p>聴かれ方を知るため、Microsoft Azureでアクセスを記録しています（Cookieは使いません）。</p></section>
+  <section><h2>${esc(show.title)}</h2><p>${esc(show.about)}</p><p>${esc(show.disclaimer)}</p></section>
   <section><h2>Subscribe</h2>${services()}</section>
 </footer>
 </body>
