@@ -1,0 +1,63 @@
+:root { color-scheme: dark; --ink: #0c0d10; --panel: #191b20; --line: #30333b; --paper: #f5f4ef; --soft: #b9b8b1; --yellow: #ffc40f }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 16px/1.8 "Noto Sans JP", "Yu Gothic UI", sans-serif; overflow-wrap: anywhere }
+a { color: inherit; text-underline-offset: .25em; text-decoration-color: var(--yellow) }
+a:hover { color: var(--yellow) }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px }
+ul, ol { margin: 0; padding: 0; list-style: none }
+h1, h2 { line-height: 1.35; font-weight: 900 }
+
+header, main, footer { padding-inline: max(20px, calc(50vw - 360px)) }
+header { padding-block: clamp(32px, 6vw, 64px) 0 }
+header p { margin: 20px 0 28px; color: var(--soft) }
+.logo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .22em; color: var(--paper); font-size: clamp(44px, 9.6vw, 84px); font-weight: 900; line-height: 1.15; text-decoration: none }
+.logo:hover { color: var(--paper) }
+.logo b { color: var(--yellow) }
+.logo span { flex-basis: 100% }
+.bubble { height: .98em; margin-top: .16em }
+.bubble path { fill: var(--yellow) }
+.bubble rect { fill: var(--ink) }
+nav { display: flex; gap: 8px; border-bottom: 4px solid var(--yellow) }
+nav a { padding: 8px 20px; border-radius: 12px 12px 0 0; background: var(--yellow); color: var(--ink); font-weight: 700; text-decoration: none }
+nav a:hover { background: var(--paper); color: var(--ink) }
+
+main { padding-block: 48px 72px }
+.episode { position: relative; padding: 24px 28px 28px 112px; border-radius: 20px; background: var(--panel) }
+.episode.plain { padding-left: 28px }
+.episode + .episode { margin-top: 36px }
+.episode h1 { margin: 0 0 12px; font-size: clamp(22px, 4vw, 30px) }
+.episode h1 a { text-decoration: none }
+.episode h2 { margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 20px }
+.episode p { margin: 0 }
+.episode time { position: absolute; top: 20px; left: -12px; width: 104px; padding: 8px 0; border-radius: 18px; background: var(--yellow); color: var(--ink); font-size: 22px; font-weight: 900; line-height: 1.2; text-align: center }
+.episode time::after { content: ""; position: absolute; top: calc(100% - 1px); left: 20px; width: 26px; height: 20px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 0 100%) }
+.episode time small { display: block; font-size: 13px; font-weight: 700 }
+audio { display: block; width: 100%; margin-top: 20px }
+.episode .info { margin: 10px 0 20px; color: var(--soft); font-size: 14px }
+.hosts { display: flex; flex-wrap: wrap; gap: 12px 32px }
+.hosts b { display: block; font-size: 18px }
+.hosts li { color: var(--soft); font-size: 14px }
+.hosts b { color: var(--paper) }
+.notes li { padding-block: 5px }
+.chapters button { display: flex; gap: 16px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer }
+.chapters button:hover { background: var(--line) }
+.chapters span { flex: 0 0 4.2em; color: var(--yellow); font-variant-numeric: tabular-nums; text-align: right }
+.services { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.services a, .services span { display: block; padding: 9px 18px; border: 2px solid currentColor; border-radius: 14px; font-weight: 700; text-decoration: none }
+.services span { border-style: dashed; font-weight: 400 }
+main .services a { border-color: var(--yellow); background: var(--yellow); color: var(--ink) }
+main .services a:hover { background: var(--paper); border-color: var(--paper) }
+main .services span { color: var(--soft) }
+
+footer { display: grid; grid-template-columns: 3fr 2fr; gap: 32px 48px; padding-block: 48px; background: var(--yellow); color: var(--ink) }
+footer h2 { margin: 0 0 12px; font-size: 20px }
+footer p { margin: 0 0 12px; font-size: 14px }
+footer .services { margin-top: 0; font-size: 14px }
+footer .services a:hover { background: var(--ink); color: var(--yellow); border-color: var(--ink) }
+
+@media (max-width: 640px) {
+  .episode { padding: 84px 20px 24px }
+  .episode.plain { padding: 24px 20px }
+  .episode time { left: 16px; top: -14px }
+  footer { grid-template-columns: 1fr }
+}
