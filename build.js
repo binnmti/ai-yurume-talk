@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 import { parseEpisode } from './episode.js';
 import { feed } from './feed.js';
 import { episodePage, homePage, subscribePage } from './pages.js';
+import { sitemap } from './sitemap.js';
 
 const episodes = readdirSync('episodes')
   .map(file => parseEpisode(parseInt(file), readFileSync(`episodes/${file}`, 'utf8')))
@@ -12,6 +13,7 @@ cpSync('public', 'site', { recursive: true });
 write('', homePage(episodes));
 write('subscribe/', subscribePage());
 writeFileSync('site/feed.xml', feed(episodes));
+writeFileSync('site/sitemap.xml', sitemap(episodes));
 episodes.forEach(episode => write(`${episode.number}/`, episodePage(episode)));
 
 function write(path, html) {
