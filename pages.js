@@ -11,7 +11,7 @@ const bubble = `<svg class="bubble" viewBox="0 0 264 121" aria-hidden="true">
   ${wave.map((h, i) => `<rect x="${31 + i * 22.5}" y="${45 - h / 2}" width="12" height="${h}" rx="6"/>`).join('')}
 </svg>`;
 
-const layout = ({ title, description, body }) => `<!DOCTYPE html>
+const layout = ({ path, title, description, body }) => `<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -19,6 +19,14 @@ const layout = ({ title, description, body }) => `<!DOCTYPE html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#0c0d10">
+<link rel="canonical" href="${show.url}${path}">
+<meta property="og:url" content="${show.url}${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(show.title)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${show.url}/cover.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/icon.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(show.title)}" href="${esc(show.services.find(s => s.name === 'RSS').url)}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,6 +60,7 @@ const heading = ({ number, title, date }) => {
 };
 
 export const homePage = episodes => layout({
+  path: '/',
   title: show.title,
   description: show.tagline,
   body: episodes.map(episode => `<article class="episode">
@@ -61,6 +70,7 @@ export const homePage = episodes => layout({
 });
 
 export const episodePage = episode => layout({
+  path: `/${episode.number}/`,
   title: `${episode.number}: ${episode.title} - ${show.title}`,
   description: episode.summary,
   body: `<article class="episode">
@@ -81,6 +91,7 @@ export const episodePage = episode => layout({
 });
 
 export const subscribePage = () => layout({
+  path: '/subscribe/',
   title: `Subscribe - ${show.title}`,
   description: `${show.title}を聴けるサービスの一覧`,
   body: `<article class="episode plain">

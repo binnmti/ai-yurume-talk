@@ -31,8 +31,40 @@ resource "azurerm_static_web_app" "site" {
   sku_size            = "Free"
 }
 
+# binnmti.net の DNS（Squarespace）に、default_host_name への CNAME を先に入れておくこと
+resource "azurerm_static_web_app_custom_domain" "site" {
+  static_web_app_id = azurerm_static_web_app.site.id
+  domain_name       = "ai-yurume-talk.binnmti.net"
+  validation_type   = "cname-delegation"
+
+  # Azure から読み戻せない値なので、取り込んだあとの差分（作り直し）を防ぐ
+  lifecycle {
+    ignore_changes = [validation_type]
+  }
+}
+
+resource "azurerm_storage_account" "audio" {
+  name                     = "aiyurumetalk"
+  resource_group_name      = azurerm_resource_group.site.name
+  location                 = "japaneast"
+  account_tier             = "Standard"
+  account_replication_type = "LRS"
+
+  # 指定しないと、ブラウザからの途中再生（Range）が効かない
+  blob_properties {
+    default_service_version = "2020-06-12"
+  }
+}
+
+# 誰でも聴ける。一覧は見せない
+resource "azurerm_storage_container" "audio" {
+  name                  = "audio"
+  storage_account_id    = azurerm_storage_account.audio.id
+  container_access_type = "blob"
+}
+
 output "url" {
-  value = "https://${azurerm_static_web_app.site.default_host_name}"
+  value = "https://${azurerm_static_web_app_custom_domain.site.domain_name}"
 }
 
 # サイトをアップロードするときの鍵（deploy.ps1 が使う）
