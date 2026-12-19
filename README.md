@@ -14,3 +14,4 @@ python -m http.server 8080 -d site       # http://localhost:8080/ で見る
 - 番組の説明と配信先: `show.json`。`url` のないサービスは「準備中」と出る
 - 見た目: `public/style.css`。配色と吹き出しはカバー画像に合わせている
 - 音声: `az storage blob upload --account-name aiyurumetalk --auth-mode key -c audio -n N.m4a -f <ファイル> --content-type audio/mp4`
+- 聴かれ方: `pwsh stats.ps1 -Days 30`。回ごとのダウンロード数とページの閲覧数が出る。Spotifyのアプリでの再生は含まない場合があるので、Spotifyの管理画面も見る

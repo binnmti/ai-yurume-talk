@@ -5,6 +5,12 @@ export const show = JSON.parse(readFileSync('show.json', 'utf8'));
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 export const esc = text => String(text).replace(/[&<>"]/g, c => escapes[c]);
 
+// 接続文字列は deploy.ps1 が渡す。手元のビルドでは空で、何も計測しない
+const connectionString = process.env.APPLICATIONINSIGHTS_CONNECTION_STRING;
+const analytics = connectionString ? `<script defer src="https://js.monitor.azure.com/scripts/b/ai.3.gbl.min.js" crossorigin="anonymous"></script>
+<script defer src="/analytics.js" data-connection="${esc(connectionString)}"></script>
+` : '';
+
 const wave = [26, 60, 44, 16, 46, 42, 16, 20, 24];
 const bubble = `<svg class="bubble" viewBox="0 0 264 121" aria-hidden="true">
   <path d="M32 0h200a32 32 0 0 1 32 32v26a32 32 0 0 1-32 32H52L21 121l6-31A32 32 0 0 1 0 58V32A32 32 0 0 1 32 0z"/>
@@ -32,7 +38,7 @@ const layout = ({ path, title, description, body }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="/style.css">
-</head>
+${analytics}</head>
 <body>
 <header>
   <a class="logo" href="/" aria-label="${esc(show.title)}"><b>AI</b>${bubble}<span>ゆるめトーク</span></a>
@@ -43,7 +49,7 @@ const layout = ({ path, title, description, body }) => `<!DOCTYPE html>
 ${body}
 </main>
 <footer>
-  <section><h2>${esc(show.title)}</h2><p>${esc(show.about)}</p><p>${esc(show.disclaimer)}</p></section>
+  <section><h2>${esc(show.title)}</h2><p>${esc(show.about)}</p><p>${esc(show.disclaimer)}</p><p>聴かれ方を知るため、Microsoft Azureでアクセスを記録しています（Cookieは使いません）。</p></section>
   <section><h2>Subscribe</h2>${services()}</section>
 </footer>
 </body>

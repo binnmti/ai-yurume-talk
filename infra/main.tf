@@ -63,6 +63,34 @@ resource "azurerm_storage_container" "audio" {
   container_access_type = "blob"
 }
 
+# アクセス解析。ページの閲覧（Application Insights）と音声のダウンロード（Blob のログ）を同じ場所に集める
+resource "azurerm_log_analytics_workspace" "site" {
+  name                = "ai-yurume-talk"
+  resource_group_name = azurerm_resource_group.site.name
+  location            = "japaneast"
+  sku                 = "PerGB2018"
+  retention_in_days   = 90
+  daily_quota_gb      = 0.1
+}
+
+resource "azurerm_application_insights" "site" {
+  name                = "ai-yurume-talk"
+  resource_group_name = azurerm_resource_group.site.name
+  location            = azurerm_log_analytics_workspace.site.location
+  workspace_id        = azurerm_log_analytics_workspace.site.id
+  application_type    = "web"
+}
+
+resource "azurerm_monitor_diagnostic_setting" "audio" {
+  name                       = "downloads"
+  target_resource_id         = "${azurerm_storage_account.audio.id}/blobServices/default"
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.site.id
+
+  enabled_log {
+    category = "StorageRead"
+  }
+}
+
 output "url" {
   value = "https://${azurerm_static_web_app_custom_domain.site.domain_name}"
 }
@@ -71,4 +99,14 @@ output "url" {
 output "api_key" {
   value     = azurerm_static_web_app.site.api_key
   sensitive = true
+}
+
+# ページの計測先（deploy.ps1 が使う）
+output "connection_string" {
+  value     = azurerm_application_insights.site.connection_string
+  sensitive = true
+}
+
+output "workspace_id" {
+  value = azurerm_log_analytics_workspace.site.workspace_id
 }

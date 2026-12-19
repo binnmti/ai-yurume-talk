@@ -24,3 +24,7 @@ test('タイトルは1回、HTML の説明文は2回エスケープされる', (
   assert.ok(xml.includes('&lt;p&gt;1 &amp;lt; 2&lt;/p&gt;'));
   assert.ok(xml.includes('a=1&amp;amp;b=2'));
 });
+
+test('配信サービスの所有確認に使うメールアドレスが入る', () => {
+  assert.match(feed([episode]), /<itunes:owner>.*<itunes:email>\S+@\S+<\/itunes:email><\/itunes:owner>/);
+});

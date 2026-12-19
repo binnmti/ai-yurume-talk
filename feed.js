@@ -9,6 +9,7 @@ export const feed = episodes => `<?xml version="1.0" encoding="UTF-8"?>
 <language>ja</language>
 <description>${esc(`${show.tagline}です。\n\n${show.about}\n\n※${show.disclaimer}`)}</description>
 <itunes:author>${esc(show.author)}</itunes:author>
+<itunes:owner><itunes:name>${esc(show.author)}</itunes:name><itunes:email>${esc(show.email)}</itunes:email></itunes:owner>
 <itunes:image href="${show.url}/cover.png"/>
 <itunes:category text="Technology"/>
 <itunes:explicit>false</itunes:explicit>

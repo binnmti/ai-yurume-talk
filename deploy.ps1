@@ -4,6 +4,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 Set-Location $PSScriptRoot
 
 npm test
+$env:APPLICATIONINSIGHTS_CONNECTION_STRING = terraform -chdir=infra output -raw connection_string
 npm run build
 $token = terraform -chdir=infra output -raw api_key
 npx swa deploy site --deployment-token $token --env production
