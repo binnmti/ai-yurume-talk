@@ -18,7 +18,8 @@ header p { margin: 20px 0 28px; color: var(--soft) }
 .bubble path { fill: var(--yellow) }
 .bubble rect { fill: var(--ink) }
 nav { display: flex; gap: 8px; border-bottom: 4px solid var(--yellow) }
-nav a { padding: 8px 20px; border-radius: 12px 12px 0 0; background: var(--yellow); color: var(--ink); font-weight: 700; text-decoration: none }
+nav a { padding: 8px 20px; border-radius: 12px 12px 0 0; background: var(--line); color: var(--paper); font-weight: 700; text-decoration: none }
+nav a[aria-current] { background: var(--yellow); color: var(--ink) }
 nav a:hover { background: var(--paper); color: var(--ink) }
 
 main { padding-block: 48px 72px }

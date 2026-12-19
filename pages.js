@@ -43,7 +43,7 @@ ${analytics}</head>
 <header>
   <a class="logo" href="/" aria-label="${esc(show.title)}"><b>AI</b>${bubble}<span>ゆるめトーク</span></a>
   <p>${esc(show.tagline)}</p>
-  <nav><a href="/">Episodes</a><a href="/subscribe/">Subscribe</a></nav>
+  <nav>${tabs(path)}</nav>
 </header>
 <main>
 ${body}
@@ -55,6 +55,10 @@ ${body}
 </body>
 </html>
 `;
+
+// 各回のページでは Episodes を選択中にする
+const tabs = path => [['/', 'Episodes'], ['/subscribe/', 'Subscribe']].map(([href, name]) =>
+  `<a href="${href}"${(href === '/subscribe/') === (path === '/subscribe/') ? ' aria-current="true"' : ''}>${name}</a>`).join('');
 
 const services = () => `<ul class="services">${show.services.map(({ name, url }) =>
   `<li>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<span>${esc(name)}（準備中）</span>`}</li>`).join('')}</ul>`;
