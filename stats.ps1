@@ -27,4 +27,4 @@ StorageBlobLogs
 | order by count_ desc
 "@
 
-Show-Query "ページの閲覧" "AppPageViews | summarize count() by tostring(parse_url(Url).Path) | order by count_ desc"
+Show-Query "ページの閲覧" "AppPageViews | extend path = tostring(parse_url(Url).Path) | summarize count() by iff(isempty(path), '/', path) | order by count_ desc"
