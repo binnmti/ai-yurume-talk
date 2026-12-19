@@ -17,7 +17,7 @@ const bubble = `<svg class="bubble" viewBox="0 0 264 121" aria-hidden="true">
   ${wave.map((h, i) => `<rect x="${31 + i * 22.5}" y="${45 - h / 2}" width="12" height="${h}" rx="6"/>`).join('')}
 </svg>`;
 
-const layout = ({ path, title, description, body }) => `<!DOCTYPE html>
+const layout = ({ path, title, description, image, body }) => `<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -31,8 +31,8 @@ const layout = ({ path, title, description, body }) => `<!DOCTYPE html>
 <meta property="og:site_name" content="${esc(show.title)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${show.url}/cover.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${show.url}${image ?? '/cover.png'}">
+<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <link rel="icon" href="/icon.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(show.title)}" href="${esc(show.services.find(s => s.name === 'RSS').url)}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +68,8 @@ export const recordedOn = ({ recorded }) => {
   return `${year}年${month}月${day}日収録`;
 };
 
+const picture = ({ image }) => image ? `<img class="picture" src="${esc(image)}" alt="" width="1200" height="630">` : '';
+
 const heading = ({ number, title, date, badge }) => {
   const [year, month, day] = date.slice(0, 10).split('-').map(Number);
   return `<time datetime="${date}">${month}/${day}<small>${year}</small></time>${badge ? `<b class="badge">${esc(badge)}</b>` : ''}
@@ -80,6 +82,7 @@ export const homePage = episodes => layout({
   description: show.tagline,
   body: episodes.map(episode => `<article class="episode">
   ${heading(episode)}
+  ${episode.image ? `<a href="/${episode.number}/" tabindex="-1">${picture(episode)}</a>` : ''}
   <p>${esc(episode.summary)}</p>
 </article>`).join('\n'),
 });
@@ -88,8 +91,10 @@ export const episodePage = episode => layout({
   path: `/${episode.number}/`,
   title: `${episode.number}: ${episode.title} - ${show.title}`,
   description: episode.summary,
+  image: episode.image,
   body: `<article class="episode">
   ${heading(episode)}
+  ${picture(episode)}
   <audio controls preload="none" src="${esc(episode.audio)}"></audio>
   <p class="info">${recordedOn(episode)} ・ ${episode.duration} ・ <a href="${esc(episode.audio)}">音声ファイル（${Math.round(episode.bytes / 1e6)}MB）</a></p>
   <p>${esc(episode.summary)}</p>

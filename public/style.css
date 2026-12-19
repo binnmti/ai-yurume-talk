@@ -33,6 +33,7 @@ main { padding-block: 48px 72px }
 .episode time { position: absolute; top: 20px; left: -12px; width: 104px; padding: 8px 0; border-radius: 18px; background: var(--yellow); color: var(--ink); font-size: 22px; font-weight: 900; line-height: 1.2; text-align: center }
 .episode time::after { content: ""; position: absolute; top: calc(100% - 1px); left: 20px; width: 26px; height: 20px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 0 100%) }
 .episode time small { display: block; font-size: 13px; font-weight: 700 }
+.picture { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 14px }
 .badge { position: absolute; top: -12px; right: -8px; padding: 4px 14px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 15px; transform: rotate(8deg) }
 audio { display: block; width: 100%; margin-top: 20px }
 .episode .info { margin: 10px 0 20px; color: var(--soft); font-size: 14px }
