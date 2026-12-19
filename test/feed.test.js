@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { feed } from '../feed.js';
+
+const episode = {
+  number: 2, title: 'A & B', date: '2026-12-19T10:04:04+09:00', duration: '1:14:16',
+  audio: 'https://example.com/2.m4a', bytes: 100, summary: '1 < 2',
+  notes: [{ text: 'リンク', url: 'https://example.com/?a=1&b=2' }, { text: 'リンクなし' }],
+  chapters: [{ time: '0:00', title: 'はじめ' }],
+};
+
+test('公開日時は RSS の書式で世界標準時にする', () => {
+  assert.match(feed([episode]), /<pubDate>Sat, 19 Dec 2026 01:04:04 GMT<\/pubDate>/);
+});
+
+test('guid は指定があればそのまま、なければページの URL', () => {
+  assert.match(feed([{ ...episode, guid: 'abc' }]), /<guid isPermaLink="false">abc<\/guid>/);
+  assert.match(feed([episode]), /<guid isPermaLink="false">https:\/\/\S+\/2\/<\/guid>/);
+});
+
+test('タイトルは1回、HTML の説明文は2回エスケープされる', () => {
+  const xml = feed([episode]);
+  assert.ok(xml.includes('<title>2: A &amp; B</title>'));
+  assert.ok(xml.includes('&lt;p&gt;1 &amp;lt; 2&lt;/p&gt;'));
+  assert.ok(xml.includes('a=1&amp;amp;b=2'));
+});

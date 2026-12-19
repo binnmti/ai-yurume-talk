@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { parseEpisode } from './episode.js';
+import { feed } from './feed.js';
 import { episodePage, homePage, subscribePage } from './pages.js';
 
 const episodes = readdirSync('episodes')
@@ -10,6 +11,7 @@ rmSync('site', { recursive: true, force: true });
 cpSync('public', 'site', { recursive: true });
 write('', homePage(episodes));
 write('subscribe/', subscribePage());
+writeFileSync('site/feed.xml', feed(episodes));
 episodes.forEach(episode => write(`${episode.number}/`, episodePage(episode)));
 
 function write(path, html) {

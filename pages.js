@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 
-const show = JSON.parse(readFileSync('show.json', 'utf8'));
+export const show = JSON.parse(readFileSync('show.json', 'utf8'));
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
-const esc = text => String(text).replace(/[&<>"]/g, c => escapes[c]);
+export const esc = text => String(text).replace(/[&<>"]/g, c => escapes[c]);
 
 const wave = [26, 60, 44, 16, 46, 42, 16, 20, 24];
 const bubble = `<svg class="bubble" viewBox="0 0 264 121" aria-hidden="true">
@@ -54,7 +54,7 @@ const services = () => `<ul class="services">${show.services.map(({ name, url })
   `<li>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<span>${esc(name)}（準備中）</span>`}</li>`).join('')}</ul>`;
 
 const heading = ({ number, title, date }) => {
-  const [year, month, day] = date.split('-').map(Number);
+  const [year, month, day] = date.slice(0, 10).split('-').map(Number);
   return `<time datetime="${date}">${month}/${day}<small>${year}</small></time>
   <h1><a href="/${number}/">${number}: ${esc(title)}</a></h1>`;
 };
