@@ -5,5 +5,8 @@
   "scripts": {
     "build": "node build.js",
     "test": "node --test"
+  },
+  "devDependencies": {
+    "@azure/static-web-apps-cli": "^2.1.0"
   }
 }
