@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { feed } from '../feed.js';
 
 const episode = {
-  number: 2, title: 'A & B', date: '2026-12-19T10:04:04+09:00', duration: '1:14:16',
+  number: 2, title: 'A & B', date: '2026-12-19T10:04:04+09:00', recorded: '2026-08-29', duration: '1:14:16',
   audio: 'https://example.com/2.m4a', bytes: 100, summary: '1 < 2',
   notes: [{ text: 'リンク', url: 'https://example.com/?a=1&b=2' }, { text: 'リンクなし' }],
   chapters: [{ time: '0:00', title: 'はじめ' }],
@@ -11,6 +11,10 @@ const episode = {
 
 test('公開日時は RSS の書式で世界標準時にする', () => {
   assert.match(feed([episode]), /<pubDate>Sat, 19 Dec 2026 01:04:04 GMT<\/pubDate>/);
+});
+
+test('説明文は収録日から始まる', () => {
+  assert.ok(feed([episode]).includes('<description>&lt;p&gt;2026年8月29日収録&lt;/p&gt;'));
 });
 
 test('guid は指定があればそのまま、なければページの URL', () => {

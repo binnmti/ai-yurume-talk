@@ -63,6 +63,11 @@ const tabs = path => [['/', 'Episodes'], ['/subscribe/', 'Subscribe']].map(([hre
 const services = () => `<ul class="services">${show.services.map(({ name, url }) =>
   `<li>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<span>${esc(name)}（準備中）</span>`}</li>`).join('')}</ul>`;
 
+export const recordedOn = ({ recorded }) => {
+  const [year, month, day] = recorded.split('-').map(Number);
+  return `${year}年${month}月${day}日収録`;
+};
+
 const heading = ({ number, title, date }) => {
   const [year, month, day] = date.slice(0, 10).split('-').map(Number);
   return `<time datetime="${date}">${month}/${day}<small>${year}</small></time>
@@ -86,7 +91,7 @@ export const episodePage = episode => layout({
   body: `<article class="episode">
   ${heading(episode)}
   <audio controls preload="none" src="${esc(episode.audio)}"></audio>
-  <p class="info">収録時間 ${episode.duration} ・ <a href="${esc(episode.audio)}">音声ファイル（${Math.round(episode.bytes / 1e6)}MB）</a></p>
+  <p class="info">${recordedOn(episode)} ・ ${episode.duration} ・ <a href="${esc(episode.audio)}">音声ファイル（${Math.round(episode.bytes / 1e6)}MB）</a></p>
   <p>${esc(episode.summary)}</p>
   <h2>Starring</h2>
   <ul class="hosts">${show.hosts.map(host => `<li><b>${esc(host.name)}</b>${esc(host.role)}</li>`).join('')}</ul>

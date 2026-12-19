@@ -7,6 +7,7 @@ import { episodePage } from '../pages.js';
 const source = `---
 title: マイクガード
 date: 2026-12-19
+recorded: 2026-08-29
 duration: 1:14:16
 audio: https://example.com/1.m4a
 bytes: 72136752

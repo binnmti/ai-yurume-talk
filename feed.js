@@ -1,4 +1,4 @@
-import { esc, show } from './pages.js';
+import { esc, recordedOn, show } from './pages.js';
 
 export const feed = episodes => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -35,7 +35,8 @@ const item = episode => {
 };
 
 // アプリに出る説明文。HTMLで書き、feed ではエスケープして入れる
-const notes = ({ summary, notes, chapters }) => [
+const notes = ({ recorded, summary, notes, chapters }) => [
+  `<p>${recordedOn({ recorded })}</p>`,
   `<p>${esc(summary)}</p>`,
   '<p>Show Notes</p>',
   `<ul>${notes.map(({ text, url }) => `<li>${url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text)}</li>`).join('')}</ul>`,
