@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { toSeconds } from './episode.js';
 
 export const show = JSON.parse(readFileSync('show.json', 'utf8'));
 
@@ -43,15 +44,15 @@ ${analytics}</head>
 <body>
 <header>
   <a class="logo" href="/" aria-label="${esc(show.title)}"><b>AI</b>${bubble}<span>ゆるめトーク</span></a>
-  <p>${esc(show.tagline)}</p>
+  <p>${esc(show.tagline)}${path === '/' ? `<small>${esc(show.about)}</small>` : ''}</p>
   <nav>${tabs(path)}</nav>
 </header>
 <main>
 ${body}
 </main>
 <footer>
-  <section><h2>${esc(show.title)}</h2><p>${esc(show.about)}</p><p>${esc(show.disclaimer)}</p></section>
-  <section><h2>Subscribe</h2>${services()}</section>
+  ${path === '/subscribe/' ? '' : `<section><h2>Subscribe</h2>${services()}</section>`}
+  <p>${esc(show.disclaimer)}</p>
 </footer>
 </body>
 </html>
@@ -77,28 +78,49 @@ const heading = ({ number, title, date, badge }) => {
   <h1><a href="/${number}/">${number}: ${esc(title)}</a></h1>`;
 };
 
-// トップと各回のページで同じものを出す。トップでは詳しい部分をたたんでおく
-const article = (episode, { folded }) => `<article class="episode">
+const skip = (seconds, label, arrow) => `<button data-skip="${seconds}" aria-label="${label}"><svg viewBox="0 0 24 24">${arrow}<text x="12" y="16">${Math.abs(seconds)}</text></svg></button>`;
+
+// バーの切れ目はチャプターの変わり目。動かすのは player.js で、それまではブラウザの再生バーが出る
+const player = ({ duration, chapters }) => {
+  const total = toSeconds(duration);
+  return `<div class="player" hidden>
+    <button class="play" aria-label="再生"><svg viewBox="0 0 24 24"><path class="start" d="M8 5v14l11-7z"/><path class="stop" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+    ${skip(-15, '15秒戻る', '<path class="arc" d="M12 5a8 8 0 1 1-8 8"/><path d="M12 1v8L7 5z"/>')}
+    ${skip(30, '30秒進む', '<path class="arc" d="M12 5a8 8 0 1 0 8 8"/><path d="M12 1v8l5-4z"/>')}
+    <div class="position">
+      <span class="now"></span><span class="clock"><span class="elapsed"><time>0:00</time> / </span>${duration}</span>
+      <div class="seek">${chapters.slice(1).map(({ seconds }) => `<i style="left:${(seconds / total * 100).toFixed(2)}%"></i>`).join('')}<input type="range" min="0" max="${total}" step="1" value="0" aria-label="再生位置"><span class="hint" aria-hidden="true" hidden></span></div>
+    </div>
+    <button class="mute" aria-label="消音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path class="arc on" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/><path class="arc off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <select class="speed" aria-label="再生速度">${[0.8, 1, 1.2, 1.5, 1.8, 2].map(rate => `<option value="${rate}"${rate === 1 ? ' selected' : ''}>${rate}x</option>`).join('')}</select>
+  </div>`;
+};
+
+// トップと各回のページで同じものを出す。各回のページでは Show Notes を開いておく
+const article = (episode, { open }) => `<article class="episode">
   ${heading(episode)}
-  ${folded ? `<a href="/${episode.number}/" tabindex="-1">${picture(episode)}</a>` : picture(episode)}
-  <audio controls preload="none" src="${esc(episode.audio)}"></audio>
-  <p class="info">${recordedOn(episode)} ・ ${episode.duration} ・ <a href="${esc(episode.audio)}">音声ファイル（${Math.round(episode.bytes / 1e6)}MB）</a></p>
-  <p class="clap"><button class="claps" data-episode="${episode.number}">👏 拍手 <b></b></button><small aria-live="polite"></small></p>
-  <p>${esc(episode.summary)}</p>
-  ${folded ? `<details><summary>Show Notes と Chapters</summary>${details(episode)}</details>` : details(episode)}
+  ${open ? picture(episode) : `<a href="/${episode.number}/" tabindex="-1">${picture(episode)}</a>`}
+  <p class="summary">${esc(episode.summary)}</p>
+  <div class="listen">
+    <audio controls preload="none" src="${esc(episode.audio)}"></audio>
+    ${player(episode)}
+    <div class="more">
+      <div class="tabs">${tab(`notes-${episode.number}`, 'Show Notes', episode.notes, open)}${tab(`chapters-${episode.number}`, 'Chapters', episode.chapters, false)}</div>
+      <p class="info"><span>${recordedOn(episode)}</span><a href="${esc(episode.audio)}">音声ファイル（${Math.round(episode.bytes / 1e6)}MB）</a></p>
+    </div>
+    <ul class="notes" id="notes-${episode.number}"${open ? '' : ' hidden'}>${episode.notes.map(({ text, url }) =>
+      `<li>${url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text)}</li>`).join('\n')}</ul>
+    <ol class="chapters" id="chapters-${episode.number}" hidden>${episode.chapters.map(({ time, title, seconds }) =>
+      `<li><button data-seconds="${seconds}"><span>${time}</span>${esc(title)}</button></li>`).join('\n')}</ol>
+  </div>
+  <div class="clap"><button class="claps" data-episode="${episode.number}"><span role="img" aria-label="拍手">👏</span><b></b></button><small aria-live="polite"></small></div>
 </article>`;
 
-const details = ({ notes, chapters }) => `
-  <h2>Show Notes</h2>
-  <ul class="notes">${notes.map(({ text, url }) =>
-    `<li>${url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text)}</li>`).join('\n')}</ul>
-  <h2>Chapters</h2>
-  <ol class="chapters">${chapters.map(({ time, title, seconds }) =>
-    `<li><button data-seconds="${seconds}"><span>${time}</span>${esc(title)}</button></li>`).join('\n')}</ol>
-`;
+const tab = (id, name, items, open) => `<button aria-expanded="${open}" aria-controls="${id}">${name}<small>${items.length}</small></button>`;
 
 const scripts = `
 <script src="/player.js"></script>
+<script src="/tabs.js"></script>
 <script src="/claps.js"></script>`;
 
 export const homePage = episodes => layout({
@@ -111,7 +133,7 @@ export const homePage = episodes => layout({
   <strong>${esc(host.catch)}</strong>
   <p>${esc(host.bio)}</p></div>
 </li>`).join('')}</ul>
-${episodes.map(episode => article(episode, { folded: true })).join('\n')}${scripts}`,
+${episodes.map(episode => article(episode, { open: false })).join('\n')}${scripts}`,
 });
 
 export const episodePage = episode => layout({
@@ -119,7 +141,7 @@ export const episodePage = episode => layout({
   title: `${episode.number}: ${episode.title} - ${show.title}`,
   description: episode.summary,
   image: episode.image,
-  body: article(episode, { folded: false }) + scripts,
+  body: article(episode, { open: true }) + scripts,
 });
 
 export const subscribePage = () => layout({

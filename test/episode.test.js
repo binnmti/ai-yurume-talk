@@ -55,12 +55,17 @@ test('本文の記号は HTML として解釈されない', () => {
   assert.ok(!page.includes('<script>alert'));
 });
 
-test('トップでも各回のページと同じ内容が読め、詳しい部分だけたたまれている', () => {
+test('トップでも各回のページと同じ内容が読め、違いは Show Notes が開いているかだけ', () => {
   const episode = parseEpisode(1, source);
-  const inner = html => html.match(/<audio.*?<\/article>/s)[0].replace(/<\/?details>|<summary>.*?<\/summary>/g, '');
+  const inner = html => html.match(/<audio.*?<\/article>/s)[0].replace(/ hidden(?=>)| aria-expanded="\w+"/g, '');
   assert.equal(inner(homePage([episode])), inner(episodePage(episode)));
-  assert.ok(homePage([episode]).includes('<details>'));
-  assert.ok(!episodePage(episode).includes('<details>'));
+  assert.ok(homePage([episode]).includes('id="notes-1" hidden'));
+  assert.ok(!episodePage(episode).includes('id="notes-1" hidden'));
+});
+
+test('再生バーは、チャプターの変わり目で区切られる', () => {
+  const page = episodePage(parseEpisode(1, source));
+  assert.deepEqual(page.match(/<i style="[^"]+"/g), ['<i style="left:83.21%"']);
 });
 
 test('どの回もチャプターが時刻順で、収録時間に収まる', () => {

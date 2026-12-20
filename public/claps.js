@@ -10,10 +10,9 @@ const updates = [...document.querySelectorAll('.claps')].map(button => {
   let timer;
 
   const render = () => {
-    const left = limit - mine();
     button.querySelector('b').textContent = total || '';
-    button.disabled = left <= 0;
-    button.nextElementSibling.textContent = left <= 0 ? 'たくさんの拍手、ありがとうございます！' : left < limit ? `あと${left}回押せます` : '';
+    button.disabled = mine() >= limit;
+    button.ariaPressed = mine() > 0;
   };
   // 連打はまとめて、最後の数だけを送る
   const send = () => {
@@ -28,6 +27,8 @@ const updates = [...document.querySelectorAll('.claps')].map(button => {
     localStorage[key] = mine() + 1;
     total++;
     render();
+    const left = limit - mine();
+    button.nextElementSibling.textContent = left ? `あと${left}回押せます` : 'たくさんの拍手、ありがとう！';
     button.animate([{ transform: 'scale(1.12)' }, { transform: 'none' }], 160);
     clearTimeout(timer);
     timer = setTimeout(send, 500);
