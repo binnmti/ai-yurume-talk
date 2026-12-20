@@ -9,12 +9,14 @@
   "hosts": [
     {
       "name": "松井",
+      "face": "/images/matsui.jpg",
       "role": "大学で量子コンピューターのSRE",
       "catch": "元ゲームプログラマー",
       "bio": "20年以上こだわってきた手書きのプログラムを2025年にやめ、完全にAIに任せる側に振り切った。"
     },
     {
       "name": "藪田",
+      "face": "/images/yabuta.jpg",
       "role": "ベンチャーでSWE",
       "catch": "AIに月20万円近く",
       "bio": "個人だけでこの金額を使うヘビーユーザー。"

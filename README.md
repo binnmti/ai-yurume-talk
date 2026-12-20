@@ -15,3 +15,4 @@ python -m http.server 8080 -d site       # http://localhost:8080/ で見る
 - 見た目: `public/style.css`。配色と吹き出しはカバー画像に合わせている
 - 音声: `az storage blob upload --account-name aiyurumetalk --auth-mode key -c audio -n N.m4a -f <ファイル> --content-type audio/mp4`
 - 聴かれ方: `pwsh stats.ps1 -Days 30`。回ごとのダウンロード数とページの閲覧数が出る。Spotifyのアプリでの再生は含まない場合があるので、Spotifyの管理画面も見る
+- 拍手: 1人1回につき10まで（`public/claps.js` と `api/claps.js`）。数はストレージの `claps` テーブルに入る。手元で動かすには Azurite に `claps` テーブルを作り、`npm ci --prefix api` のあと `npx swa start site --api-location api`

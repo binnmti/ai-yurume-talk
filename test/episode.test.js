@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { parseEpisode, toSeconds } from '../episode.js';
-import { episodePage } from '../pages.js';
+import { episodePage, homePage } from '../pages.js';
 
 const source = `---
 title: マイクガード
@@ -53,6 +53,14 @@ test('改行が CRLF でも同じ結果になる', () => {
 test('本文の記号は HTML として解釈されない', () => {
   const page = episodePage(parseEpisode(1, source.replace('概要です。', '<script>alert(1)</script>')));
   assert.ok(!page.includes('<script>alert'));
+});
+
+test('トップでも各回のページと同じ内容が読め、詳しい部分だけたたまれている', () => {
+  const episode = parseEpisode(1, source);
+  const inner = html => html.match(/<audio.*?<\/article>/s)[0].replace(/<\/?details>|<summary>.*?<\/summary>/g, '');
+  assert.equal(inner(homePage([episode])), inner(episodePage(episode)));
+  assert.ok(homePage([episode]).includes('<details>'));
+  assert.ok(!episodePage(episode).includes('<details>'));
 });
 
 test('どの回もチャプターが時刻順で、収録時間に収まる', () => {

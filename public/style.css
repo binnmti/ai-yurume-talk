@@ -24,6 +24,8 @@ nav a:hover { background: var(--paper); color: var(--ink) }
 
 main { padding-block: 32px 72px }
 .intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 40px; margin-bottom: 52px; font-size: 14px; color: var(--soft) }
+.intro li { display: flex; align-items: center; gap: 18px }
+.intro img { flex: none; width: 104px; height: 104px; border-radius: 50% }
 .intro p { margin: 0; word-break: auto-phrase }
 .intro b { margin-right: .6em; color: var(--paper); font-size: 16px }
 .intro strong { display: block; color: var(--yellow); font-size: 24px; font-weight: 900; line-height: 1.5 }
@@ -39,12 +41,19 @@ main { padding-block: 32px 72px }
 .episode time small { display: block; font-size: 13px; font-weight: 700 }
 .picture { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 14px }
 .badge { position: absolute; top: -12px; right: -8px; padding: 4px 14px; border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 15px; transform: rotate(8deg) }
-audio { display: block; width: 100%; margin-top: 20px }
+audio { display: block; width: 100%; margin-top: 20px; color-scheme: light }
 .episode .info { margin: 10px 0 20px; color: var(--soft); font-size: 14px }
-.hosts { display: flex; flex-wrap: wrap; gap: 12px 32px }
-.hosts b { display: block; font-size: 18px }
-.hosts li { color: var(--soft); font-size: 14px }
-.hosts b { color: var(--paper) }
+.claps b { color: var(--paper) }
+.episode .clap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 16px }
+.claps { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px; background: none; color: var(--soft); font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation }
+.claps:hover:enabled { background: var(--line); color: var(--paper) }
+.claps:disabled { cursor: default }
+.clap small { color: var(--soft) }
+details { margin-top: 16px }
+summary { width: fit-content; min-height: 44px; padding-block: 8px; color: var(--soft); font-weight: 700; cursor: pointer }
+summary:hover { color: var(--yellow) }
+summary::marker { color: var(--yellow) }
+details h2:first-of-type { margin-top: 16px }
 .notes li { padding-block: 5px }
 .chapters button { display: flex; gap: 16px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer }
 .chapters button:hover { background: var(--line) }
@@ -68,6 +77,9 @@ footer .services a:hover { background: var(--ink); color: var(--yellow); border-
   .logo span { flex-basis: auto }
 }
 @media (max-width: 640px) {
+  .intro li { gap: 14px }
+  .intro img { width: 84px; height: 84px }
+  .intro strong { font-size: 20px }
   .episode { padding: 84px 20px 24px }
   .episode.plain { padding: 24px 20px }
   .episode time { left: 16px; top: -14px }

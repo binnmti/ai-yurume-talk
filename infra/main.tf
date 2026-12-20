@@ -29,6 +29,10 @@ resource "azurerm_static_web_app" "site" {
   location            = azurerm_resource_group.site.location
   sku_tier            = "Free"
   sku_size            = "Free"
+
+  app_settings = {
+    CLAPS_CONNECTION = azurerm_storage_account.audio.primary_connection_string
+  }
 }
 
 # binnmti.net の DNS（Squarespace）に、default_host_name への CNAME を先に入れておくこと
@@ -61,6 +65,12 @@ resource "azurerm_storage_container" "audio" {
   name                  = "audio"
   storage_account_id    = azurerm_storage_account.audio.id
   container_access_type = "blob"
+}
+
+# 拍手の数（api/ が読み書きする）
+resource "azurerm_storage_table" "claps" {
+  name               = "claps"
+  storage_account_id = azurerm_storage_account.audio.id
 }
 
 # アクセス解析。ページの閲覧（Application Insights）と音声のダウンロード（Blob のログ）を同じ場所に集める

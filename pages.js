@@ -77,20 +77,41 @@ const heading = ({ number, title, date, badge }) => {
   <h1><a href="/${number}/">${number}: ${esc(title)}</a></h1>`;
 };
 
+// トップと各回のページで同じものを出す。トップでは詳しい部分をたたんでおく
+const article = (episode, { folded }) => `<article class="episode">
+  ${heading(episode)}
+  ${folded ? `<a href="/${episode.number}/" tabindex="-1">${picture(episode)}</a>` : picture(episode)}
+  <audio controls preload="none" src="${esc(episode.audio)}"></audio>
+  <p class="info">${recordedOn(episode)} ・ ${episode.duration} ・ <a href="${esc(episode.audio)}">音声ファイル（${Math.round(episode.bytes / 1e6)}MB）</a></p>
+  <p class="clap"><button class="claps" data-episode="${episode.number}">👏 拍手 <b></b></button><small aria-live="polite"></small></p>
+  <p>${esc(episode.summary)}</p>
+  ${folded ? `<details><summary>Show Notes と Chapters</summary>${details(episode)}</details>` : details(episode)}
+</article>`;
+
+const details = ({ notes, chapters }) => `
+  <h2>Show Notes</h2>
+  <ul class="notes">${notes.map(({ text, url }) =>
+    `<li>${url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text)}</li>`).join('\n')}</ul>
+  <h2>Chapters</h2>
+  <ol class="chapters">${chapters.map(({ time, title, seconds }) =>
+    `<li><button data-seconds="${seconds}"><span>${time}</span>${esc(title)}</button></li>`).join('\n')}</ol>
+`;
+
+const scripts = `
+<script src="/player.js"></script>
+<script src="/claps.js"></script>`;
+
 export const homePage = episodes => layout({
   path: '/',
   title: show.title,
   description: show.tagline,
   body: `<ul class="intro">${show.hosts.map(host => `<li>
-  <p><b>${esc(host.name)}</b>${esc(host.role)}</p>
+  <img src="${esc(host.face)}" alt="" width="320" height="320">
+  <div><p><b>${esc(host.name)}</b>${esc(host.role)}</p>
   <strong>${esc(host.catch)}</strong>
-  <p>${esc(host.bio)}</p>
+  <p>${esc(host.bio)}</p></div>
 </li>`).join('')}</ul>
-` + episodes.map(episode => `<article class="episode">
-  ${heading(episode)}
-  ${episode.image ? `<a href="/${episode.number}/" tabindex="-1">${picture(episode)}</a>` : ''}
-  <p>${esc(episode.summary)}</p>
-</article>`).join('\n'),
+${episodes.map(episode => article(episode, { folded: true })).join('\n')}${scripts}`,
 });
 
 export const episodePage = episode => layout({
@@ -98,22 +119,7 @@ export const episodePage = episode => layout({
   title: `${episode.number}: ${episode.title} - ${show.title}`,
   description: episode.summary,
   image: episode.image,
-  body: `<article class="episode">
-  ${heading(episode)}
-  ${picture(episode)}
-  <audio controls preload="none" src="${esc(episode.audio)}"></audio>
-  <p class="info">${recordedOn(episode)} ・ ${episode.duration} ・ <a href="${esc(episode.audio)}">音声ファイル（${Math.round(episode.bytes / 1e6)}MB）</a></p>
-  <p>${esc(episode.summary)}</p>
-  <h2>Starring</h2>
-  <ul class="hosts">${show.hosts.map(host => `<li><b>${esc(host.name)}</b>${esc(host.role)}</li>`).join('')}</ul>
-  <h2>Show Notes</h2>
-  <ul class="notes">${episode.notes.map(({ text, url }) =>
-    `<li>${url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text)}</li>`).join('\n')}</ul>
-  <h2>Chapters</h2>
-  <ol class="chapters">${episode.chapters.map(({ time, title, seconds }) =>
-    `<li><button data-seconds="${seconds}"><span>${time}</span>${esc(title)}</button></li>`).join('\n')}</ol>
-</article>
-<script src="/chapters.js"></script>`,
+  body: article(episode, { folded: false }) + scripts,
 });
 
 export const subscribePage = () => layout({
