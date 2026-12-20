@@ -14,6 +14,7 @@ export const feed = episodes => `<?xml version="1.0" encoding="UTF-8"?>
 <itunes:category text="Technology"/>
 <itunes:explicit>false</itunes:explicit>
 <itunes:type>episodic</itunes:type>
+<itunes:new-feed-url>${show.url}/feed.xml</itunes:new-feed-url>
 ${episodes.map(item).join('\n')}
 </channel>
 </rss>

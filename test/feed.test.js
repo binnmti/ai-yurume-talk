@@ -32,3 +32,7 @@ test('タイトルは1回、HTML の説明文は2回エスケープされる', (
 test('配信サービスの所有確認に使うメールアドレスが入る', () => {
   assert.match(feed([episode]), /<itunes:owner>.*<itunes:email>\S+@\S+<\/itunes:email><\/itunes:owner>/);
 });
+
+test('Spotify から移すとき、Apple に新しい RSS の場所を伝える', () => {
+  assert.match(feed([episode]), /<itunes:new-feed-url>https:\/\/\S+\/feed\.xml<\/itunes:new-feed-url>/);
+});
