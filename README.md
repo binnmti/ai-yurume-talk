@@ -8,7 +8,7 @@ npm run build                            # site/ にできる
 python -m http.server 8080 -d site       # http://localhost:8080/ で見る
 ```
 
-公開は `pwsh deploy.ps1`。初回だけ、先に `infra/` で `terraform apply` する（`subscription_id` を渡す）。
+`master` に push すると、テストのあと公開される（`.github/workflows/deploy.yml`）。手元から公開するなら `pwsh deploy.ps1`（commit していない変更も出る）。初回だけ、先に `infra/` で `terraform apply` する（`subscription_id` を渡す）。
 
 - 回を足す: `episodes/N.md` を置く（`episodes/1.md` と同じ形）。`date` は公開日時、`recorded` は収録日。`badge` を書くとサイトの右上に札が付く（RSSには出ない）。`image` は各回の絵（1200×630、`public/images/`）で、リンクを貼ったときの画像にもなる。`guid` は省くとページのURLになる。公開したあとは変えない（変えると聴く人に二重に届く）
 - 番組の説明と配信先: `show.json`。`url` のないサービスは「準備中」と出る
