@@ -26,7 +26,7 @@
     { "name": "Spotify", "url": "https://open.spotify.com/show/2ZQM5dHZI7UtL6WYROfNQT" },
     { "name": "Apple Podcasts", "url": "https://podcasts.apple.com/jp/podcast/id6849411315" },
     { "name": "Amazon Music", "url": "https://music.amazon.co.jp/podcasts/cc52ee9b-00b9-4eab-9574-e9cd83ef8954" },
-    { "name": "YouTube Music" },
+    { "name": "YouTube Music", "url": "https://music.youtube.com/playlist?list=PLY2XGMO_ZeMQ" },
     { "name": "RSS", "url": "https://ai-yurume-talk.binnmti.net/feed.xml" }
   ]
 }
