@@ -44,14 +44,14 @@ ${analytics}</head>
 <body>
 <header>
   <a class="logo" href="/" aria-label="${esc(show.title)}"><b>AI</b>${bubble}<span>ゆるめトーク</span></a>
-  <p>${esc(show.tagline)}${path === '/' ? `<small>${esc(show.about)}</small>` : ''}</p>
+  <p>${esc(show.tagline)}<small>${esc(show.about)}</small></p>
   <nav>${tabs(path)}</nav>
 </header>
 <main>
 ${body}
 </main>
 <footer>
-  ${path === '/subscribe/' ? '' : `<section><h2>Subscribe</h2>${services()}</section>`}
+  <section><h2>Subscribe</h2>${services()}</section>
   <p>${esc(show.disclaimer)}</p>
 </footer>
 </body>

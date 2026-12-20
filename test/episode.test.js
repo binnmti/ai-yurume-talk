@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { parseEpisode, toSeconds } from '../episode.js';
-import { episodePage, homePage } from '../pages.js';
+import { episodePage, homePage, subscribePage } from '../pages.js';
 
 const source = `---
 title: マイクガード
@@ -61,6 +61,14 @@ test('トップでも各回のページと同じ内容が読め、違いは Show
   assert.equal(inner(homePage([episode])), inner(episodePage(episode)));
   assert.ok(homePage([episode]).includes('id="notes-1" hidden'));
   assert.ok(!episodePage(episode).includes('id="notes-1" hidden'));
+});
+
+test('どのページでも、選択中のタブのほかはヘッダーとフッターが同じ', () => {
+  const episode = parseEpisode(1, source);
+  const frame = html => html.match(/<header>.*<\/header>|<footer>.*<\/footer>/gs).join('').replace(' aria-current="true"', '');
+  const home = frame(homePage([episode]));
+  assert.equal(frame(episodePage(episode)), home);
+  assert.equal(frame(subscribePage()), home);
 });
 
 test('再生バーは、チャプターの変わり目で区切られる', () => {
