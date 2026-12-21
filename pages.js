@@ -33,8 +33,8 @@ const layout = ({ path, title, description, image, body }) => `<!DOCTYPE html>
 <meta property="og:site_name" content="${esc(show.title)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${show.url}${image ?? '/cover.png'}">
-<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
+<meta property="og:image" content="${show.url}${image ?? '/images/share.png'}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(show.title)}" href="${esc(show.services.find(s => s.name === 'RSS').url)}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,6 +143,16 @@ export const episodePage = episode => layout({
   description: episode.summary,
   image: episode.image,
   body: article(episode, { open: true }) + scripts,
+});
+
+export const notFoundPage = () => layout({
+  path: '/404.html',
+  title: `ページが見つかりません - ${show.title}`,
+  description: show.tagline,
+  body: `<article class="episode plain">
+  <h1>ページが見つかりません</h1>
+  <p><a href="/">Episodes に戻る</a></p>
+</article>`,
 });
 
 export const subscribePage = () => layout({

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { parseEpisode, toSeconds } from '../episode.js';
-import { episodePage, homePage, subscribePage } from '../pages.js';
+import { episodePage, homePage, notFoundPage, subscribePage } from '../pages.js';
 
 const source = `---
 title: マイクガード
@@ -69,6 +69,7 @@ test('どのページでも、選択中のタブのほかはヘッダーとフ�
   const home = frame(homePage([episode]));
   assert.equal(frame(episodePage(episode)), home);
   assert.equal(frame(subscribePage()), home);
+  assert.equal(frame(notFoundPage()), home);
 });
 
 test('再生バーは、チャプターの変わり目で区切られる', () => {

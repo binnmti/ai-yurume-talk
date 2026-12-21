@@ -132,6 +132,7 @@ footer .services a:hover { background: var(--ink); color: var(--yellow); border-
   .intro li { gap: 14px; padding: 14px }
   .intro img { width: 76px; height: 76px }
   .intro strong { font-size: 20px }
+  .intro p:first-child { font-size: 13px }
   .episode { padding: 40px 20px 24px }
   .episode.plain { padding: 24px 20px }
   .tabs { margin-top: 4px }
