@@ -17,6 +17,10 @@ test('説明文は収録日から始まる', () => {
   assert.ok(feed([episode]).includes('<description>&lt;p&gt;2026年8月29日収録&lt;/p&gt;'));
 });
 
+test('収録方法があれば収録日に添える', () => {
+  assert.ok(feed([{ ...episode, recording: '通話録音' }]).includes('&lt;p&gt;2026年8月29日収録（通話録音）&lt;/p&gt;'));
+});
+
 test('guid は指定があればそのまま、なければページの URL', () => {
   assert.match(feed([{ ...episode, guid: 'abc' }]), /<guid isPermaLink="false">abc<\/guid>/);
   assert.match(feed([episode]), /<guid isPermaLink="false">https:\/\/\S+\/2\/<\/guid>/);

@@ -36,8 +36,8 @@ const item = episode => {
 };
 
 // アプリに出る説明文。HTMLで書き、feed ではエスケープして入れる
-const notes = ({ recorded, summary, notes, chapters }) => [
-  `<p>${recordedOn({ recorded })}</p>`,
+const notes = ({ recorded, recording, summary, notes, chapters }) => [
+  `<p>${recordedOn({ recorded, recording })}</p>`,
   `<p>${esc(summary)}</p>`,
   '<p>Show Notes</p>',
   `<ul>${notes.map(({ text, url }) => `<li>${url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text)}</li>`).join('')}</ul>`,

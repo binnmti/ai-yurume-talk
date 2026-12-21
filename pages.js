@@ -65,9 +65,10 @@ const tabs = path => [['/', 'Episodes'], ['/subscribe/', 'Subscribe']].map(([hre
 const services = () => `<ul class="services">${show.services.map(({ name, url }) =>
   `<li>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<span>${esc(name)}（準備中）</span>`}</li>`).join('')}</ul>`;
 
-export const recordedOn = ({ recorded }) => {
+// 収録方法（通話録音・別録り）があれば添える
+export const recordedOn = ({ recorded, recording }) => {
   const [year, month, day] = recorded.split('-').map(Number);
-  return `${year}年${month}月${day}日収録`;
+  return `${year}年${month}月${day}日収録${recording ? `（${esc(recording)}）` : ''}`;
 };
 
 const picture = ({ image }) => image ? `<img class="picture" src="${esc(image)}" alt="" width="1200" height="630">` : '';
