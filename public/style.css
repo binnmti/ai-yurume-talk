@@ -30,8 +30,9 @@ nav a:hover { background: var(--paper); color: var(--ink) }
 
 main { padding-block: 32px 72px }
 .intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 16px; margin-bottom: 44px; font-size: 14px; color: var(--soft) }
-.intro li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; line-height: 1.65; border-radius: 20px; background: var(--panel) }
-.intro img { flex: none; width: 84px; height: 84px; border-radius: 50% }
+/* 説明の長さが違っても、2人の名前とキャッチを同じ高さに並べる */
+.intro li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; line-height: 1.65; border-radius: 20px; background: var(--panel) }
+.intro img { align-self: center; flex: none; width: 84px; height: 84px; border-radius: 50% }
 .intro p { margin: 0; word-break: auto-phrase }
 .intro b { margin-right: .6em; color: var(--paper); font-size: 16px }
 .intro strong { display: block; color: var(--yellow); font-size: 24px; font-weight: 900; line-height: 1.5 }
