@@ -27,4 +27,5 @@ StorageBlobLogs
 | order by count_ desc
 "@
 
-Show-Query "ページの閲覧" "AppPageViews | extend path = tostring(parse_url(Url).Path) | summarize count() by iff(isempty(path), '/', path) | order by count_ desc"
+# 管理画面を見た分は数えない
+Show-Query "ページの閲覧" "AppPageViews | extend path = tostring(parse_url(Url).Path) | where path !startswith '/admin' | summarize count() by iff(isempty(path), '/', path) | order by count_ desc"

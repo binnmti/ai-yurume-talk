@@ -6,7 +6,7 @@ export const show = JSON.parse(readFileSync('show.json', 'utf8'));
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 export const esc = text => String(text).replace(/[&<>"]/g, c => escapes[c]);
 
-// 接続文字列は deploy.ps1 が渡す。手元のビルドでは空で、何も計測しない
+// 接続文字列は GitHub Actions が渡す。手元のビルドでは空で、何も計測しない
 const connectionString = process.env.APPLICATIONINSIGHTS_CONNECTION_STRING;
 const analytics = connectionString ? `<script defer src="https://js.monitor.azure.com/scripts/b/ai.3.gbl.min.js" crossorigin="anonymous"></script>
 <script defer src="/analytics.js" data-connection="${esc(connectionString)}"></script>
@@ -18,14 +18,15 @@ const bubble = `<svg class="bubble" viewBox="0 0 264 121" aria-hidden="true">
   ${wave.map((h, i) => `<rect x="${31 + i * 22.5}" y="${45 - h / 2}" width="12" height="${h}" rx="6"/>`).join('')}
 </svg>`;
 
-const layout = ({ path, title, description, image, body }) => `<!DOCTYPE html>
+// 管理画面は検索に載せず、自分が見た分を数えない
+const layout = ({ path, title, description, image, body, hidden }) => `<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="google-site-verification" content="4NpiEjiVy8QRgNHIn29w25FgKxAbBXdvYP27JcfnCBs">
+${hidden ? '<meta name="robots" content="noindex">\n' : ''}<meta name="google-site-verification" content="4NpiEjiVy8QRgNHIn29w25FgKxAbBXdvYP27JcfnCBs">
 <meta name="theme-color" content="#0c0d10">
 <link rel="canonical" href="${show.url}${path}">
 <meta property="og:url" content="${show.url}${path}">
@@ -40,7 +41,7 @@ const layout = ({ path, title, description, image, body }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="/style.css">
-${analytics}</head>
+${hidden ? '' : analytics}</head>
 <body>
 <header>
   <a class="logo" href="/" aria-label="${esc(show.title)}"><b>AI</b>${bubble}<span>ゆるめトーク</span></a>
@@ -58,9 +59,9 @@ ${body}
 </html>
 `;
 
-// 各回のページでは Episodes を選択中にする
+// 各回のページでは Episodes を選択中にする。管理画面ではどれも選ばない
 const tabs = path => [['/', 'Episodes'], ['/subscribe/', 'Subscribe']].map(([href, name]) =>
-  `<a href="${href}"${(href === '/subscribe/') === (path === '/subscribe/') ? ' aria-current="true"' : ''}>${name}</a>`).join('');
+  `<a href="${href}"${!path.startsWith('/admin/') && (href === '/subscribe/') === (path === '/subscribe/') ? ' aria-current="true"' : ''}>${name}</a>`).join('');
 
 const services = () => `<ul class="services">${show.services.map(({ name, url }) =>
   `<li>${url ? `<a href="${esc(url)}">${esc(name)}</a>` : `<span>${esc(name)}（準備中）</span>`}</li>`).join('')}</ul>`;
@@ -163,5 +164,59 @@ export const subscribePage = () => layout({
   <h1>Subscribe</h1>
   <p>ふだん使っているアプリで登録すると、新しい回が自動で届きます。</p>
   ${services()}
+</article>`,
+});
+
+// 配信先ごとの管理画面。Spotify と Apple の数字は API で取れないので、見に行く
+const consoles = [
+  ['Spotify for Creators', 'https://creators.spotify.com/'],
+  ['Apple Podcasts Connect', 'https://podcastsconnect.apple.com/'],
+  ['Amazon Music for Podcasters', 'https://podcasters.amazon.com/'],
+  ['YouTube Studio', 'https://studio.youtube.com/'],
+];
+
+const listenMarks = ['再生', '25%', '50%', '75%', '100%'];
+
+// 数字は admin.js が /api/manage/stats から入れる。入れる人は staticwebapp.config.json で絞っている
+export const adminPage = episodes => layout({
+  path: '/admin/',
+  title: `管理 - ${show.title}`,
+  description: show.tagline,
+  hidden: true,
+  body: `<article class="episode plain admin">
+  <h1>管理</h1>
+  <p class="who"><span></span><a href="/.auth/logout?post_logout_redirect_uri=/">ログアウト</a></p>
+  <div class="periods" role="group" aria-label="期間">${[7, 30, 90].map(days => `<button data-days="${days}" aria-pressed="${days === 30}">${days}日</button>`).join('')}</div>
+  <p class="status" aria-live="polite"></p>
+  <h2>回ごと</h2>
+  <div class="scroll"><table class="episodes">
+    <thead><tr><th>回</th><th>閲覧</th><th>ダウンロード</th>${listenMarks.map(mark => `<th>${mark}</th>`).join('')}<th>拍手<small>これまで</small></th></tr></thead>
+    <tbody>${episodes.map(({ number, title }) => `<tr data-episode="${number}"><th><a href="/${number}/">${number}: ${esc(title)}</a></th>${'<td></td>'.repeat(8)}</tr>`).join('\n')}</tbody>
+  </table></div>
+  <h2>日ごと</h2>
+  <div class="scroll"><table class="daily"><thead><tr><th>日付</th><th>閲覧</th><th>ダウンロード</th><th>再生</th></tr></thead><tbody></tbody></table></div>
+  <h2>ページごと</h2>
+  <div class="scroll"><table class="pages"><thead><tr><th>ページ</th><th>閲覧</th></tr></thead><tbody></tbody></table></div>
+  <h2>配信先の管理画面</h2>
+  <ul class="services">${consoles.map(([name, url]) => `<li><a href="${url}">${name}</a></li>`).join('')}</ul>
+  <ul class="notes">
+    <li>ダウンロードは、配信アプリとこのサイトで音声を1分以上取った端末の数（同じ日・同じ端末は1回）。Spotify のアプリでの再生は入らないことがある</li>
+    <li>再生と 25〜100% は、このサイトの再生バーで聴いた数。100% は実際に聴いた長さで、飛ばした所は入れない。広告ブロックを入れている人の分は入らない</li>
+    <li>拍手は期間に関係なく、これまでの合計と押した人数</li>
+  </ul>
+</article>
+<script src="/admin.js"></script>`,
+});
+
+// ログインしたが、招待されていない人に出す
+export const forbiddenPage = () => layout({
+  path: '/admin/',
+  title: `開けません - ${show.title}`,
+  description: show.tagline,
+  hidden: true,
+  body: `<article class="episode plain">
+  <h1>このページは開けません</h1>
+  <p>招待された人だけが開けます。招待のリンクを受け取っている場合は、先にそのリンクを開いてください。</p>
+  <p><a href="/.auth/logout?post_logout_redirect_uri=/">ログアウトする</a> ・ <a href="/">Episodes に戻る</a></p>
 </article>`,
 });

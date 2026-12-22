@@ -104,6 +104,25 @@ main .services a { border-color: var(--yellow); background: var(--yellow); color
 main .services a:hover { background: var(--paper); border-color: var(--paper) }
 main .services span { color: var(--soft) }
 
+/* 管理画面 */
+.admin h2 { margin: 32px 0 8px; font-size: 18px }
+.admin .who { display: flex; flex-wrap: wrap; gap: 0 18px; color: var(--soft); font-size: 14px }
+.periods { display: flex; gap: 8px; margin-top: 16px }
+.periods button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--line); color: var(--paper); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer }
+.periods button[aria-pressed=true] { background: var(--paper); color: var(--ink) }
+.admin .status { min-height: 1.8em; margin-top: 8px; color: var(--soft); font-size: 14px }
+.scroll { overflow-x: auto }
+.admin table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap }
+.admin :is(th, td) { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right }
+.admin :is(thead th, tbody th) { text-align: left }
+.admin thead th:not(:first-child) { text-align: right }
+.admin thead th { color: var(--soft); font-weight: 400 }
+.admin tbody th { font-weight: 700 }
+.admin tbody th a { text-decoration: none }
+.admin table small { margin-left: 6px; color: var(--soft); font-size: 12px }
+.admin .notes { margin-top: 24px; padding-left: 1.2em; color: var(--soft); font-size: 13px; list-style: disc }
+.admin .notes li { padding-block: 2px }
+
 footer { display: grid; gap: 14px; padding-block: 24px; background: var(--yellow); color: var(--ink) }
 footer section { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px }
 footer h2 { margin: 0; font-size: 18px }

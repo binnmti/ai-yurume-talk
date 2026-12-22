@@ -69,6 +69,24 @@ document.querySelectorAll('.episode').forEach(episode => {
     player.classList.toggle('playing', !audio.paused);
     start();
   }));
+  // 再生を始めたことと、実際に聴いた長さ（飛ばした所は入れない）が 25 / 50 / 75 / 100% を超えたことを、ページを開いている間に1回ずつ知らせる。送るのは analytics.js
+  const report = progress => dispatchEvent(new CustomEvent('listen', { detail: { episode: episode.querySelector('.claps').dataset.episode, progress } }));
+  const marks = [25, 50, 75, 100];
+  audio.addEventListener('playing', () => report(0), { once: true });
+  // audio.played は使わない。Chrome では、再生前に飛ばすとそこまでを聴いたことにする。鳴っている間に進んだ秒だけを印に付ける
+  const heard = new Uint8Array(Number(seek.max) + 1);
+  let count = 0;
+  let last;
+  audio.addEventListener('seeking', () => last = undefined);
+  audio.addEventListener('timeupdate', () => {
+    const now = Math.floor(audio.currentTime);
+    if (!audio.paused && last !== undefined && now >= last) {
+      for (let second = last; second <= now; second++) count += heard[second] ? 0 : (heard[second] = 1);
+    }
+    last = audio.paused ? undefined : now;
+    // 終わりの数秒は鳴りきらないことがあるので、100% は 99% で数える
+    while (marks.length && count / heard.length * 100 >= Math.min(marks[0], 99)) report(marks.shift());
+  });
   // 同時に鳴るのは1つだけ
   audio.addEventListener('play', () => document.querySelectorAll('audio').forEach(other => other !== audio && other.pause()));
 

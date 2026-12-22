@@ -5,6 +5,10 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~> 4.0"
     }
+    azuread = {
+      source  = "hashicorp/azuread"
+      version = "~> 3.0"
+    }
   }
 }
 
@@ -31,7 +35,11 @@ resource "azurerm_static_web_app" "site" {
   sku_size            = "Free"
 
   app_settings = {
-    CLAPS_CONNECTION = azurerm_storage_account.audio.primary_connection_string
+    CLAPS_CONNECTION   = azurerm_storage_account.audio.primary_connection_string
+    LOGS_WORKSPACE_ID  = azurerm_log_analytics_workspace.site.workspace_id
+    LOGS_TENANT_ID     = data.azurerm_client_config.current.tenant_id
+    LOGS_CLIENT_ID     = azuread_application.logs.client_id
+    LOGS_CLIENT_SECRET = azuread_application_password.logs.value
   }
 }
 
@@ -101,17 +109,40 @@ resource "azurerm_monitor_diagnostic_setting" "audio" {
   }
 }
 
+# 管理画面（/admin/）の API がアクセス記録を読むための鍵。SWA の API では managed identity が使えないので、
+# ワークスペースを読むことしかできないサービスプリンシパルを作る。期限が切れたら end_date を延ばして apply する
+data "azurerm_client_config" "current" {}
+
+resource "azuread_application" "logs" {
+  display_name = "ai-yurume-talk-logs"
+}
+
+resource "azuread_service_principal" "logs" {
+  client_id = azuread_application.logs.client_id
+}
+
+resource "azuread_application_password" "logs" {
+  application_id = azuread_application.logs.id
+  end_date       = "2028-12-31T00:00:00Z"
+}
+
+resource "azurerm_role_assignment" "logs" {
+  scope                = azurerm_log_analytics_workspace.site.id
+  role_definition_name = "Log Analytics Reader"
+  principal_id         = azuread_service_principal.logs.object_id
+}
+
 output "url" {
   value = "https://${azurerm_static_web_app_custom_domain.site.domain_name}"
 }
 
-# サイトをアップロードするときの鍵（deploy.ps1 が使う）
+# サイトをアップロードするときの鍵。GitHub の Secrets の SWA_CLI_DEPLOYMENT_TOKEN に入れる
 output "api_key" {
   value     = azurerm_static_web_app.site.api_key
   sensitive = true
 }
 
-# ページの計測先（deploy.ps1 が使う）
+# ページの計測先。GitHub の Secrets の APPLICATIONINSIGHTS_CONNECTION_STRING に入れる
 output "connection_string" {
   value     = azurerm_application_insights.site.connection_string
   sensitive = true
