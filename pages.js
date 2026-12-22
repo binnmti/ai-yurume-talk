@@ -169,10 +169,10 @@ export const subscribePage = () => layout({
 
 // 配信先ごとの管理画面。Spotify と Apple の数字は API で取れないので、見に行く
 const consoles = [
-  ['Spotify for Creators', 'https://creators.spotify.com/'],
+  ['Spotify for Creators', 'https://creators.spotify.com/home/show/2ZQM5dHZI7UtL6WYROfNQT'],
   ['Apple Podcasts Connect', 'https://podcastsconnect.apple.com/'],
-  ['Amazon Music for Podcasters', 'https://podcasters.amazon.com/'],
-  ['YouTube Studio', 'https://studio.youtube.com/'],
+  ['Amazon Music for Podcasters', 'https://podcasters.amazon.com/podcasts'],
+  ['YouTube Studio', 'https://studio.youtube.com/channel/UCaVDBUlGs6ZFoqPYvhUNfoA'],
 ];
 
 const listenMarks = ['再生', '25%', '50%', '75%', '100%'];
